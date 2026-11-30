@@ -1,0 +1,162 @@
+Clase de nuevas funciones & Explicación Examen Extraordinaria 23-24
+
+Ejemplo de uso de Pool:
+- Spawneo de enemigos.
+- Utilizar muchos proyectiles.
+
+
+Alternativa de SpriteSheet: 
+Cuando los sprites son irregulares pues tienen distintos
+tamaños. Se puede utilizar "Atlas"
+
+generateFrameNumbers
+Ve del sprite 0 al 7
+
+generateFrameNames
+Carga los sprites de contra1->contra2->contra3.
+
+spritesheettool.com/texture-atlasgenerator
+this.load.multiatlas('json-atlas', 'asset');
+________________________
+Ejemplo de: 
+- Pajaro con animacion
+- Fondo dinamico
+- Minimapa (estatico)
+
+
+Paradax: Fondo compuesto por distintas imagenes
+Cada una se mueven a distintas velocidades lo que hace 
+de un sentido de profundidad
+
+Poner imagenes en distintas capas, cada una con 
+un setScrollFactor distinto
+Imagenes infinitas: Reutilizar imagenes.
+Cuando una de ellas pasa a tener una x inferior a algo
+pues se mueve a la actual + otro algo.
+
+
+Json: Formato de texto. Descripción de un nivel de juego:
+Cargado de en memoria de un texto
+this.load.json("level", "assets/level.txt");
+
+const level = this.cache.json.get("level");
+level.enemies.forEach(element => {
+      new 
+
+});
+
+Json: Cargado de progreso del juego
+Local storage:
+En formato de clave valor.
+
+//Antes de cerrar guarda
+window.addEventListener("beforeunload", event => {
+	window.localStorage.setItem('miles', JSON.stringify(this.bird.miles));
+	
+});
+
+//Leer datos tras guardarlo
+window.addEventListener("load", event=>{
+	this.miles.JSON.parse(window.localStargae.getItem('miles'));
+
+});
+
+
+Crear minimapa: 
+//Crear otra cámara
+this.minimap = this.cameras.add(0,0,200, 80)
+		.setZoom(0.2)
+		.setName('minimap)
+
+____________________________________________
+
+Planteamiento Examen Extraordinaria 23-24
+
+1) Menu principal. Traerlo de casa, cualquier cosa sirve
+
+Siempre tener una escena preload
+
+drawText(y, texto, size, color, stroke)
+addEventListener para el boton de transicion
+
+
+2) Escena de juego:
+Cargado de imagenes, simple.
+Cuidado con el set.Origin para compartir y mantener espacio
+
+3) Enemigo:
+Ejemplo de constructor:
+constructor(scene, x, y, speed, keyGroup, track, 
+
+this.play('skAttack', true) = evita que siempre este en el frame 0
+Si no se esta reproduciendo la animacion, la hace, y si ya lo estaba haciendo
+no hace nada.
+
+Utilzacion de creacion de un timer para ver cuanto tiempo se genera entre
+disparos
+Clase enemigo y clase bullet:
+
+Callback del timer, clase bullet, instanciarla, y en su instacion gane una velocidad en
+el eje x y tiene colision. El esqueleto lo que hace es le da la coordenada Y, para
+que sepa que esta en su linea
+
+Los ataques son constantes en frecuencia, randomnumber
+Que el ataque que pase es entre 1 segundo y 3 segundos
+
+Hay un interes en que estén en grupo, para saber a que esqueleto y que linea, 
+y que boton corresponden. 
+
+overlap, entre bola y boton
+Cada bala tiene en su update una comprobacion de que si hay overlap,
+y si se ha presionado la tecla. Le quitas vida al esqueleto
+y destruyes esa bala en concreto
+
+overlap, entre bala y zona de daño
+Estado de la bala, para que una vez pase ahi, quite una vida, y cambie de color
+de sprite. Tambien este estado servira para que una vez entre en overlap, pues
+que no siga interactuando y quitandole vidas al jugador, pues o sino moriria
+en un instante. Eso o si estaban en un grupo, la elimino en el grupo en el que he dicho
+que tenga el overlap pues no va a pasar
+
+
+4) Boton
+		                            que pasa cuando pulso | que pasa cuando suelto
+constructor(scene, x, y, keToPress(sprite), onKeyPressed, onKeyReleased)
+	super(scene, x, y, keyToPress+"_button")
+
+
+En esos 2 eventos seran asignados en la escena level
+
+5) Pantalla de fin del juego: 
+Puedo escuchar cuando una animacion ha terminado
+this.sprite.animation.on() 
+Y cuando termine pues salta a la otra escena
+
+Puedo tener un timer cuando, vidas = 0, y que espere 3 segundos para lanzar 
+la escena de muerte
+_______________________________________
+Cosas clave para el examen que asentar:
+ 
+this.physics.add.overlap
+Collide
+Como se hace una animacion
+Como se mete un sprite
+Timers con loop
+TileMap o no tilemap
+Variables de una funcion, o variable
+Acceder a una variable
+Sumar a un numero que tiene un valor undefined
+
+Algo que no se mueve:
+Falta el preupdate o el super
+o el this.add.existing
+
+Animaciones y sonido dejarlo para el final
+
+Evitar penalizaciones:
+Usar el POO. Tener las cosas distribuidas en los distintos scripts.
+Utilizar for's para evitar utilizar mucho copia y pega de lineas innecesario
+_________________________
+"IA que siga al jugador": 
+
+this.physics.add.moveToObject(gameObject, destination, speed, maxTime);

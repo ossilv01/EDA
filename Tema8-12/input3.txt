@@ -1,0 +1,25 @@
+comprar gelocatil 30/5 2 fiebre paracetamol
+comprar espidifen 26/1 10 ibuprofeno anti-inflamatorio fiebre
+comprar fluimucil 27/5 3 mucolitico
+comprar gelocatil 27/3 1 fiebre gripe
+existencias gelocatil
+consumir gelocatil
+consumir gelocatil
+existencias gelocatil
+consumir gelocatil
+existencias gelocatil
+comprar ibudol 26/1 2 ibuprofeno infantil fiebre
+comprar apiretal 26/3 5 paracetamol infantil fiebre
+buscar fiebre
+buscar infantil
+quitarCaducados 26/2
+existencias ibudol
+existencias espidifen
+buscar ibuprofeno
+buscar alergia
+FIN
+comprar apiretal 26/10 10 paracetamol infantil
+existencias paracetamol
+consumir ibuprofeno
+buscar ibuprofeno
+FIN

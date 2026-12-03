@@ -1,3 +1,4 @@
+(Tema-7.5)
 Implementacion tablas Hash: 
 
 La funcion 'hash' devuelve un número, al que después le aplicaremos el módulo (array.size()) el cual me
@@ -99,7 +100,7 @@ bool insert(clave_valor const& cv) {
 	Lo primero: Ver si es que ya existe la clave, si es asi, se aborta. [return false]
 	en caso contrario
 	{
-	Lo segundo: Ver si supera la tasa de ocupación o no, en caso positivo, se redimensiona.
+	Lo segundo: Ver si supera la tasa de ocupación o no, en caso positivo, se redimensiona. -> (T7-06)
 	
 	Insertar por el principio 
 	Crear nuevo nodo. Le digo que apunte a array[i]
@@ -156,3 +157,31 @@ Val& operator[](Key const& c){
 	//lo coloco
 	return array[i]->cv.second;
 }
+_________________________________
+(Tema-7.6)
+Redimension: TAM_INICIAL = Uso Numeros primos a partir del doble del tamaño (array.size()*2)
+Matemáticamente demostrado: Nº primos = Mejor rendimiento
+
+Recorrer todos los nodos de la tabla, para cada uno, se recoloca en nueva tabla/vector
+Sin crear/destruir memoria de manera innecesaria. Reubicamos los nodos existentes (Flechas)
+
+   (Ejemplo: Arriba -> Abajo & Dcha ->Izq) 
+void amplia() {
+	vector<Link> nuevo (sig_primo(array.size()*2), nullptr);
+	for (int j = 0; j < array.size(); ++j){
+	Link act =array[j]
+	while(act != nullptr){
+		Link n = act;  //Puntero auxiliar. Que voy a querer recolocar en la nueva tabla
+		act = act->sig;
+		int i = hash(n->cv.first)%nuevo.size(); //Evitamos colisiones en la nueva tabla.
+			La funcion hash es la misma pero ahora el modulo es distinto
+		n->sig = nuevo[i];
+		nuevo[i] = n; 
+		}
+	}
+   swap(array, nuevo); //Coste constante, se cambia el nuevo por el array. Se elimina el antiguo
+	//La variable nuevo sale de ambito, queda null, y entonces asi se borra 
+}
+
+Las palabras que colisionan, porque acaben en la misma letra, siempre van a colisionar. 
+Debido a nuestro funcion hash

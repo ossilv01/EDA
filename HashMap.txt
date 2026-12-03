@@ -8,10 +8,10 @@ Manejar las 'colisiones' = Estrategia de tablas abiertas. Almacenar Listas de pa
 
 Unordered_Map:
 ________________________________________________________
-//Key y Val son los 2 parametros obligatorios de la plantilla
+//Key y Val son los 2 parámetros obligatorios de la plantilla
 //instanciamos con string e int
-//Opcionalmente tengo la posibilidad de proporcionar una funcion hash o objeto funcion con la funcion hash
-//y tambien un objeto funcion con el operador de == para las claves
+//Opcionalmente tengo la posibilidad de proporcionar una funcion hash o objeto funcion con la función hash
+//y también un objeto función con el operador de == para las claves
 //Si no los pasamos, el compilador utilizara la funcion hash y el operador == del tipo <Key>. Por ejemplo con string, con el que no hay ningun problema
 //La pega: Si la clave no es un string, un entero o un tipo base en general, tendremos que proporcionar una función hash
 
@@ -32,28 +32,28 @@ protected:
     };
     using Link = ListNode* //Alias
    
-    static const int TAM_INICIAL = 16; //Es mejor utilizar numeros primos = Teoria matemática por detrás
+    static const int TAM_INICIAL = 16; //Es mejor utilizar números primos = Teoria matemática por detrás
     static const int MAX_CARGA = 75; //máximo porcentaje de ocupación permitido
 
 
     vector<Link> array; //vector de punteros a nodos (de listas[enlaces]) 
     int nelems;  //NO es el size del vector, ES el numero de parejas (pair)
-    //Objetos funcion: Acceso rápido de tener
-    Hash hash;   //Funcion de hash
-    Pred pred;   //Operador de comparacion "==". Para comparar claves
+    //Objetos función: Acceso rápido de tener
+    Hash hash;   //Función de hash
+    Pred pred;   //Operador de comparación "==". Para comparar claves
 }
 
 Construcción y destrucción:
 __________________________
 Se le puede pasar (opcional): 
 	Tamaño inicial, decir desde cuando empiezas para evitar redimensiones.
-	Funcion Hash.
+	Función Hash.
 
 unordered_map(int n = TAM_INICIAL, Hash h = Hash(), Pred p= Pred()):
 	array(n, nullptr), nelems(0), hash(h), pred(p) {}
 
-//Se inicializa vector(nombre 'array') tam n, con nullptr, e inicializacion de demás.
-//Tabla vacia, vector donde todos serán nulos
+//Se inicializa vector(nombre 'array') tam n, con nullptr, e inicialización de demás.
+//Tabla vacía, vector donde todos serán nulos
 
 ~unordered_map () {libera()};
 //Borrado de lista enlazada
@@ -73,11 +73,11 @@ for (int i = 0; i < arrays.size(); i++){
 Localización [función auxiliar]:
 _____________________________________
 Intro: La Búsqueda se basa en 2 pasos. Encontrar el grupo en el que estoy (lo hace hash()), y 
-luego busqueda lineal del nodo que contiene la clave que estoy buscando.
+luego búsqueda lineal del nodo que contiene la clave que estoy buscando.
 
-Buscar nodo con clave dada. Busqueda lineal en listas
+Buscar nodo con clave dada. Búsqueda lineal en listas
 Se devuelve puntero al nodo buscado (nullptr si no se encuentra)
- y un puntero al nodo anterior (necesario para la eliminacion)
+ y un puntero al nodo anterior (necesario para la eliminación)
 
 
 bool localizar(Key const&c, Link& ant, Link& pos) const {// pos = primero de la lista correspondiente
@@ -101,13 +101,21 @@ bool insert(clave_valor const& cv) {
 	en caso contrario
 	{
 	Lo segundo: Ver si supera la tasa de ocupación o no, en caso positivo, se redimensiona. -> (T7-06)
-	
+	if(muy_llena()){
+		amplia() //Redimensiona
+	}	
 	Insertar por el principio 
 	Crear nuevo nodo. Le digo que apunte a array[i]
 	array [i] = new ListNode(cv, array[i]);
 	++nelems;
 	return true;
     }
+}
+
+
+bool muy_llena() const{
+	//Nº nodos de la tabla /entre nº elementos del vector
+	return 100* nelems / array.size() > MAX_CARGA 
 }
 
 Para borrar: 
@@ -147,9 +155,12 @@ Val& operator[](Key const& c){
 	int i = hash(c) % array.size();
 	Link ant, pos = array[i];
 	if (localizar(c, ant, pos)) return pos->cv.second;
-//Revisar tasa de ocupacion y redimensionar en caso necesario
+//Revisar tasa de ocupación y redimensionar en caso necesario
 //Más soporte para inserción (por la izquierda)
 	}else {
+		if(muy_llena()){
+			amplia()
+		}
 	//La diferencia con el caso de insert, es que necesito crear un valor por defecto llamando al 
 	//constructor por defecto de lo que sea la clave. En este caso, creamos un string vacio 
 	array[i] = new ListNode(clave_valor(c, Val()), array[i]);
@@ -159,29 +170,38 @@ Val& operator[](Key const& c){
 }
 _________________________________
 (Tema-7.6)
-Redimension: TAM_INICIAL = Uso Numeros primos a partir del doble del tamaño (array.size()*2)
+Redimensión: TAM_INICIAL = Uso Números primos a partir del doble del tamaño (array.size()*2)
 Matemáticamente demostrado: Nº primos = Mejor rendimiento
 
 Recorrer todos los nodos de la tabla, para cada uno, se recoloca en nueva tabla/vector
 Sin crear/destruir memoria de manera innecesaria. Reubicamos los nodos existentes (Flechas)
 
-   (Ejemplo: Arriba -> Abajo & Dcha ->Izq) 
 void amplia() {
 	vector<Link> nuevo (sig_primo(array.size()*2), nullptr);
 	for (int j = 0; j < array.size(); ++j){
 	Link act =array[j]
 	while(act != nullptr){
-		Link n = act;  //Puntero auxiliar. Que voy a querer recolocar en la nueva tabla
+		Link n = act;  					//Puntero auxiliar. Que voy a querer recolocar en la nueva tabla
 		act = act->sig;
-		int i = hash(n->cv.first)%nuevo.size(); //Evitamos colisiones en la nueva tabla.
-			La funcion hash es la misma pero ahora el modulo es distinto
-		n->sig = nuevo[i];
-		nuevo[i] = n; 
+		int i = hash(n->cv.first)%nuevo.size(); 	
+		n->sig = nuevo[i];  			Roland	 El siguiente del nodo nuevo sea el antiguo primero.
+		nuevo[i] = n; //Nodo nuevo es el primero ahora 26-> David
 		}
 	}
-   swap(array, nuevo); //Coste constante, se cambia el nuevo por el array. Se elimina el antiguo
-	//La variable nuevo sale de ambito, queda null, y entonces asi se borra 
+   swap(array, nuevo); 						//Coste constante, se cambia el nuevo por el array. Se elimina el antiguo
+								//La variable 'nuevo' sale de ámbito, queda null, y entonces así se borra 
 }
 
-Las palabras que colisionan, porque acaben en la misma letra, siempre van a colisionar. 
-Debido a nuestro funcion hash
+
+Las palabras que colisionan, porque acaben en la misma letra, siempre van a colisionar, debido a nuestra función hash (actual) que es mala, ya que no utiliza de alguna manera el rango mayor posible de los números enteros aplicada al dominio de los datos a los que se aplique. 
+
+Ejemplo (Mismo nº ASCII) : [Roland, David, Fred]. Ambos irían al grupo 26
+
+1]
+Roland = 26 (1º elemento)
+David = 26 ERROR -> Redimension
+Índice 26 apunta a David. David con nodo siguiente apunta a Roland. Y Roland a null
+
+2]
+Fred = 26 ERROR -> Redimension
+Índice 26 apuntando a Fred. Fred apunta a David. David apunta a Roland. Roland a null

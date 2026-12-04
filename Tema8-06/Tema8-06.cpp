@@ -1,5 +1,5 @@
-
 #include <iostream>
+#include <fstream>
 #include <string>
 #include <cassert>
 #include <stdexcept>
@@ -72,7 +72,15 @@ bool resuelve() {
     return true;
 }
 
+//#define DOMJUDGE
 int main() {
+#ifndef DOMJUDGE
+    ifstream in("input.txt");
+    auto cinbuf = std::cin.rdbuf(in.rdbuf()); //save old buf and redirect std::cin to casos.txt
+#endif
     while (resuelve());
+#ifndef DOMJUDGE // para dejar todo como estaba al principio
+    std::cin.rdbuf(cinbuf);
+#endif
     return 0;
 }

@@ -1,10 +1,6 @@
-/*
-Nombre completo:
-DNI:
-Usuario del juez:
-Puesto de laboratorio:
-Qué has conseguido hacer y qué no:
-*/
+//Oscar Silva Urbina
+//EDA63
+//Coste: O()
 
 #include <iostream>
 #include <stdexcept>
